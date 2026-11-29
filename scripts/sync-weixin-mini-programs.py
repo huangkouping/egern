@@ -5,6 +5,11 @@ from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import yaml
+
+PANEL_FIELDS = frozenset({'name', 'description', 'author', 'homepage', 'icon', 'open_url', 'compat_arguments_desc'})
+
+def filtering_config(module):
+    return {key: value for key, value in module.items() if key not in PANEL_FIELDS}
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'scripts/weixin-mini-programs-base.yaml'
 MANIFEST=ROOT/'scripts/weixin-mini-programs-manifest.json'
@@ -77,8 +82,10 @@ def main():
         module=yaml.safe_load(BASE.read_text().replace('SOURCE_SCRIPT',OWN+SCRIPT.name+'?v='+sha[:12]))
         changed=not SCRIPT.exists() or SCRIPT.read_text()!=script or not IMAGE.exists() or IMAGE.read_bytes()!=image
         if MODULE.exists():
-            previous=yaml.safe_load(MODULE.read_text());previous.pop('description',None)
-            changed=changed or previous!=module
+            previous = yaml.safe_load(MODULE.read_text())
+            changed = changed or filtering_config(previous) != filtering_config(module)
+        else:
+            changed = True
         meta={'status':'ok','last_checked':checked,'last_success':checked,'last_updated':checked if changed else old.get('last_updated',checked),
               'sources':{name:{'url':SOURCE+name,'sha256':hashlib.sha256(text.encode()).hexdigest()} for name,text in sources.items()},
               'image':{'url':IMAGE_URL,'sha256':image_sha},'script_sha256':sha,

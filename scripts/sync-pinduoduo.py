@@ -13,6 +13,11 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 import yaml
 
+PANEL_FIELDS = frozenset({'name', 'description', 'author', 'homepage', 'icon', 'open_url', 'compat_arguments_desc'})
+
+def filtering_config(module):
+    return {key: value for key, value in module.items() if key not in PANEL_FIELDS}
+
 ROOT = Path(__file__).resolve().parents[1]
 MAIN = 'https://raw.githubusercontent.com/ifflagged/Romeo/main/Modules/JavaScript/Kelee/PinDuoDuo_remove_ads/kelee_PinDuoDuo_remove_ads.js'
 CHUNK = 'https://raw.githubusercontent.com/darkings/lat3ncy-proxy-configs/main/loon/vendor/pinduoduo/9410-b8806e870a26db7d.js'
@@ -92,8 +97,10 @@ def main():
         module=build((ROOT/'scripts/pinduoduo-base.yaml').read_text(),script)
         changed=not SCRIPT.exists() or SCRIPT.read_text()!=script
         if MODULE.exists():
-            previous=yaml.safe_load(MODULE.read_text());previous.pop('description',None)
-            changed=changed or previous!=module
+            previous = yaml.safe_load(MODULE.read_text())
+            changed = changed or filtering_config(previous) != filtering_config(module)
+        else:
+            changed = True
         meta={'status':'ok','last_checked':checked,'last_success':checked,
               'last_updated':checked if changed else old.get('last_updated',checked),
               'source_urls':[MAIN,CHUNK], 'source_versions':['2026-07-11','2026-07-11'],
