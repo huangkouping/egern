@@ -5,6 +5,11 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
 import yaml
+
+PANEL_FIELDS = frozenset({'name', 'description', 'author', 'homepage', 'icon', 'open_url', 'compat_arguments_desc'})
+
+def filtering_config(module):
+    return {key: value for key, value in module.items() if key not in PANEL_FIELDS}
 from youtube_parameter_ui import apply_ui,UI_VERSION
 ROOT=Path(__file__).resolve().parents[1]
 REPO='Maasea/sgmodule'
@@ -49,8 +54,8 @@ def convert(text,revision):
     original_desc=re.search(r'^#!arguments-desc=(.*)$',text,re.M)
     instructions=(original_desc[1].replace('\\n','\n') if original_desc else '')
     instructions+='\n\n使用说明：开启HTTPS解密并信任证书，确保HTTP/2可解密及QUIC回退。放在YouTube双语字幕模块之前，避免两边重复启用字幕/歌词翻译；原版captionLang默认off。原作者脚本还包含画中画、后台播放、界面及播放配置处理，保留原逻辑。initplayback按原版使用init-stream.maasea.workers.dev，依赖原作者服务。每6小时跟随原仓库，固定到同一提交校验配置与两个JS，原脚本主体不修改，外层仅适配中文参数；任一检查失败保留上次有效配置。兼容性与实际效果需实机验证。'
-    return {'name':'YouTube去广告🅗','description':'','author':'Maasea[https://github.com/Maasea]',
-            'homepage':'https://github.com/Maasea/sgmodule/blob/master/YouTube.Enhance.sgmodule',
+    return {'name':'YouTube去广告🅗','description':'','author':'Maasea[https://github.com/Maasea], huangkouping',
+            'homepage':'https://github.com/huangkouping/egern',
             'open_url':'https://apps.apple.com/app/id544007664',
             'icon':'https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YouTube.png',
             'compat_arguments':arguments,'compat_arguments_desc':instructions,'dns':{},
@@ -89,8 +94,10 @@ def main():
         subprocess.run(['node',str(ROOT/'tests/test-youtube-parameter-ui.mjs'),str(ROOT/'scripts/youtube-parameter-wrapper.js')],check=True,capture_output=True,timeout=20)
         changed=old.get('upstream_commit')!=revision or old.get('ui_sources')!=ui_sources
         if MODULE.exists():
-            previous=yaml.safe_load(MODULE.read_text());previous.pop('description',None)
-            candidate=dict(module);candidate.pop('description',None);changed=changed or previous!=candidate
+            previous = yaml.safe_load(MODULE.read_text())
+            changed = changed or filtering_config(previous) != filtering_config(module)
+        else:
+            changed = True
         meta={'status':'ok','last_checked':checked,'last_success':checked,'last_updated':checked if changed else old.get('last_updated',checked),
               'upstream_url':SOURCE_URL,'upstream_commit':revision,'config_sha256':hashlib.sha256(source.encode()).hexdigest(),
               'scripts':{path:{'url':prefix+path,'sha256':hashlib.sha256(scripts[Path(path).name].encode()).hexdigest()} for path in SCRIPTS},
