@@ -2,6 +2,9 @@
 """Regression checks for local-first Caiyun three-way YAML merges."""
 import importlib.util
 import sys
+from tempfile import TemporaryDirectory
+
+import yaml
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -30,4 +33,19 @@ upstream = {'scriptings': [{'http_response': {'name': 'a', 'timeout': 10, 'match
 check(base, local, upstream,
       {'scriptings': [{'http_response': {'name': 'a', 'timeout': 20, 'match': 'new'}},
                       {'http_response': {'name': 'b', 'timeout': 10}}]})
-print('Caiyun merge regression checks passed')
+with TemporaryDirectory() as tmp:
+    mod.MODULE = Path(tmp) / 'module.yaml'
+    for status in ('ok', 'failed'):
+        meta = {'status': status, 'module_updated_at': '2026-11-10 09:47'}
+        version = mod.build('test')
+        mod.write_module(version, meta)
+        raw = mod.MODULE.read_text()
+        panel = mod.description(meta)
+        assert 'description: |-\n' + ''.join(f'  {line}\n' for line in panel.splitlines()) in raw
+        assert 'compat_arguments_desc: |' not in raw
+        parsed = yaml.safe_load(raw)
+        assert parsed.pop('description') == parsed.pop('compat_arguments_desc') == panel
+        assert parsed == {key: value for key, value in version.items()
+                          if key not in ('description', 'compat_arguments_desc')}
+
+print('Caiyun merge and panel regression checks passed')

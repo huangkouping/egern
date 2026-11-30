@@ -25,15 +25,30 @@ class EgernSafeDumper(yaml.SafeDumper):
     """Custom YAML Dumper to preserve raw regex backslashes using single quotes."""
     pass
 
+class LiteralDescription(str):
+    """Use a compact literal block for the top-level panel description."""
+
+
 def _str_representer(dumper, data):
     if '\\' in data:
         return dumper.represent_scalar('tag:yaml.org,2002:str', data, style="'")
     return dumper.represent_scalar('tag:yaml.org,2002:str', data)
 
 EgernSafeDumper.add_representer(str, _str_representer)
+EgernSafeDumper.add_representer(
+    LiteralDescription,
+    lambda dumper, data: dumper.represent_scalar('tag:yaml.org,2002:str', data, style='|'),
+)
 
 def safe_dump_yaml(data):
     return yaml.dump(data, Dumper=EgernSafeDumper, allow_unicode=True, sort_keys=False, width=1000)
+
+def write_module(module, meta):
+    panel = description(meta)
+    module['description'] = LiteralDescription(panel)
+    module['compat_arguments_desc'] = panel
+    MODULE.write_text(safe_dump_yaml(module))
+
 
 # Local behavior is independently maintained and reapplied to every upstream release.
 from colorfulclouds_local_patches import adapt
@@ -234,16 +249,14 @@ def main():
                 'source_url': URL, 'source_version': 'ddgksf2013-latest',
                 'source_sha256': hashlib.sha256(source.encode()).hexdigest(), 'script_sha256': sha,
                 'scope': 'Sync ddgksf2013 caiyun_json.js; remove assistant bar and feeds/banners.'}
-        module['description'] = description(meta)
-        module['compat_arguments_desc'] = module['description']
         # Only publish after script validation and module merge have succeeded.
         if changed:
             SCRIPT.write_text(script)
         BASE.write_text(incoming)
         YAML_BASE.write_text(safe_dump_yaml(generated_module))
         # 使用自定义的 safe_dump_yaml 生成，避免破坏合法转义
-        MODULE.write_text(safe_dump_yaml(module))
-        
+        write_module(module, meta)
+
         META.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + '\n')
         print('ColorfulClouds ddgksf2013 script mirror sync OK')
         return 0
@@ -254,9 +267,7 @@ def main():
             # A failed sync does not modify the published module's behavior.
             # Keep its visible last-modified timestamp unchanged.
             meta['module_updated_at'] = old.get('module_updated_at') or old.get('last_updated', checked)
-            module['description'] = description(meta)
-            module['compat_arguments_desc'] = module['description']
-            MODULE.write_text(safe_dump_yaml(module))
+            write_module(module, meta)
             META.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + '\n')
         print('ColorfulClouds sync failed; last good rules retained:', type(error).__name__, file=sys.stderr)
         return 1
