@@ -18,6 +18,7 @@ SOURCES = [
  ("GMOogway", "https://raw.githubusercontent.com/GMOogway/shadowrocket-rules/master/sr_proxy_list.module"),
 ]
 OUTPUT = Path("dns-global.list")
+UPDATED_PREFIX = "# 规则内容更新时间（北京时间）："
 DOMESTIC = Path("dns-cn.list")
 # DNS conflict policy: domestic exact rules win; overseas-specific rules stay abroad.
 # The large GMOogway proxy list must not override known domestic DNS rules.
@@ -75,7 +76,7 @@ now = datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y-%m-%d %H:%M:%S")
 lines = [
     "# 国外 DNS 规则集🅗",
     "# GitHub Actions 自动同步生成；供 Egern DNS forward 的 proxy_rule_set 使用",
-    f"# 规则内容更新时间（北京时间）：{now}",
+    f"{UPDATED_PREFIX}{now}",
     "# 已剔除代理策略字段、IP-CIDR/GEOIP 等非域名规则，按规则类型及内容排重",
     "# 冲突处理：完全相同的国内域名规则及 .cn 域名归国内 DNS；保留其他海外规则",
     f"# 本次跨文件排除：{len(excluded)} 条（含不同上游重复排除记录）",
@@ -100,5 +101,13 @@ if seen & DOMESTIC_KEYS:
     raise RuntimeError("Exact domestic/foreign DNS overlap detected")
 if len(seen) < 10000:
     raise RuntimeError("Overseas DNS rules unexpectedly small")
-OUTPUT.write_text("\n".join(lines), encoding="utf-8")
+new_content = "\n".join(lines).encode("utf-8")
+if OUTPUT.exists():
+    old_lines = OUTPUT.read_bytes().split(b"\n")
+    new_lines = new_content.split(b"\n")
+    if (len(old_lines) > 2 and old_lines[2].startswith(UPDATED_PREFIX.encode("utf-8"))
+            and old_lines[:2] == new_lines[:2] and old_lines[3:] == new_lines[3:]):
+        print("规则内容没有变化，保留原更新时间")
+        raise SystemExit(0)
+OUTPUT.write_bytes(new_content)
 print(f"Generated {OUTPUT}: {len(seen)} rules from {len(SOURCES)} sources; excluded {len(excluded)} domestic conflicts")

@@ -19,6 +19,7 @@ LOCAL_DOMAINS = [
     "ixigua.com", "volcvideo.com", "volcgslb.com", "toutiaocloud.com",
 ]
 OUTPUT = Path("dns-cn.list")
+UPDATED_PREFIX = "# 规则内容更新时间（北京时间）："
 ALLOWED = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD"}
 EXCLUDED_RULES = {
     "DOMAIN-SUFFIX,ms",
@@ -71,7 +72,7 @@ now = datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y-%m-%d %H:%M:%S")
 lines = [
     "# 国内 DNS 规则集🅗",
     "# 自动同步生成；供 Egern DNS forward 的 proxy_rule_set 使用",
-    f"# 规则内容更新时间（北京时间）：{now}",
+    f"{UPDATED_PREFIX}{now}",
     "# 原始正则已转为 DOMAIN-SUFFIX，主域名及子域名均匹配",
     "# 仅保留 DNS 可匹配的域名类规则，排除 IP-CIDR / GEOIP 等",
     "# 上游：" + " | ".join(SOURCES.values()),
@@ -82,5 +83,13 @@ for name, rules in sections:
     lines += [f"# ===== {name}（{len(rules)} 条） =====", *rules, ""]
 assert len(seen) > 3000, "Unexpectedly small domestic ruleset"
 assert not any(r.lower() in seen for r in EXCLUDED_RULES)
-OUTPUT.write_text("\n".join(lines), encoding="utf-8")
+new_content = "\n".join(lines).encode("utf-8")
+if OUTPUT.exists():
+    old_lines = OUTPUT.read_bytes().split(b"\n")
+    new_lines = new_content.split(b"\n")
+    if (len(old_lines) > 2 and old_lines[2].startswith(UPDATED_PREFIX.encode("utf-8"))
+            and old_lines[:2] == new_lines[:2] and old_lines[3:] == new_lines[3:]):
+        print("规则内容没有变化，保留原更新时间")
+        raise SystemExit(0)
+OUTPUT.write_bytes(new_content)
 print(f"Generated {OUTPUT}: {sum(len(x[1]) for x in sections)} unique rules")
