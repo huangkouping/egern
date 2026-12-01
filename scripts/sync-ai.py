@@ -12,6 +12,7 @@ OPENAI_UPSTREAM = "https://raw.githubusercontent.com/blackmatrix7/ios_rule_scrip
 GEMINI_UPSTREAM = "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Gemini/Gemini.list"
 PAYPAL_UPSTREAM = "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/PayPal/PayPal.list"
 OUTPUT = Path("us.list")
+UPDATED_PREFIX = "# 规则内容更新时间："
 
 EXTRA_AI_RULES = [
     # Cue / Manus（DOMAIN-SUFFIX 同时覆盖主域名及全部子域名）
@@ -147,7 +148,7 @@ now = datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y-%m-%d %H:%M:%S")
 lines = [
     "# Ai&US规则集🅗",
     "# 本文件由 GitHub Actions 自动同步生成，请勿直接编辑",
-    f"# 规则内容更新时间：{now}",
+    f"{UPDATED_PREFIX}{now}",
     f"# AI 上游：{AI_UPSTREAM}",
     f"# DDGKSF AI 上游：{DDGK_AI_UPSTREAM}",
     f"# Google Voice 上游：{GOOGLEVOICE_UPSTREAM}",
@@ -189,7 +190,15 @@ lines = [
     *googlevoice_rules,
     "",
 ]
-OUTPUT.write_text(chr(10).join(lines), encoding="utf-8")
+new_content = "\n".join(lines).encode("utf-8")
+if OUTPUT.exists():
+    old_lines = OUTPUT.read_bytes().split(b"\n")
+    new_lines = new_content.split(b"\n")
+    if (len(old_lines) > 2 and old_lines[2].startswith(UPDATED_PREFIX.encode("utf-8"))
+            and old_lines[:2] == new_lines[:2] and old_lines[3:] == new_lines[3:]):
+        print("规则内容没有变化，保留原更新时间")
+        raise SystemExit(0)
+OUTPUT.write_bytes(new_content)
 print(
     f"已生成 {OUTPUT}：AI {len(ai_rules)} 条，"
     f"DDGKSF 去重后新增 {len(ddgk_ai_rules)} 条，自定义 {len(custom_rules)} 条，"
