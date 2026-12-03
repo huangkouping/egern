@@ -1,8 +1,8 @@
 name: 哔哩哔哩去广告🅥
 description: |-
   过滤广告、精简页面，保留可选空降助手等原功能。
-  同步状态：全部JS及jq镜像同步正常；最近检查：2026-12-02 11:33
-  更新时间：2026-12-02 11:33
+  同步状态：全部JS及jq镜像同步正常；最近检查：2026-12-03 16:14
+  更新时间：2026-12-03 16:14
 open_url: https://apps.apple.com/app/id736536022
 author: kokoryh[https://github.com/kokoryh], huangkouping
 homepage: https://github.com/huangkouping/egern
@@ -196,7 +196,7 @@ scriptings:
 - http_request:
     name: 空降助手
     match: (?i)^https://(?:grpc\.biliapi\.net|app\.bilibili\.com)/bilibili\.(?:community\.service\.dm\.v1\.DM/DmSegMobile|app\.viewunite\.v1\.View/View|main\.community\.reply\.v1\.Reply/MainList)$
-    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/bilibili-request.js?v=c051914f0157
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/bilibili-request.js?v=93b891d760c0
     body_required: true
     binary_body: true
     timeout: 20
@@ -205,7 +205,7 @@ scriptings:
 - http_response:
     name: ProtoBuf处理
     match: (?i)^https://(grpc\.biliapi\.net|app\.bilibili\.com)/bilibili\.(app\.(show\.v1\.Popular/Index|dynamic\.v2\.Dynamic/DynAll|view(unite)?\.v1\.View/(View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\.v1\.PlayURL/PlayView|playerunite\.v1\.Player/PlayViewUnite)|polymer\.app\.search\.v1\.Search/SearchAll|community\.service\.dm\.v1\.DM/DmView|main\.community\.reply\.v1\.Reply/MainList|pgc\.gateway\.player\.v2\.PlayURL/PlayView)$
-    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/bilibili-response.js?v=1461db1f0a1c
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/bilibili-response.js?v=85da7ec6b3eb
     body_required: true
     binary_body: true
     timeout: 20
