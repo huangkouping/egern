@@ -1,10 +1,10 @@
 {
   "status": "ok",
-  "last_checked": "2026-12-05 05:11",
-  "last_success": "2026-12-05 05:11",
+  "last_checked": "2026-12-05 16:26",
+  "last_success": "2026-12-05 16:26",
   "last_updated": "2026-11-01 12:22",
   "upstream_repository": "ifflagged/Romeo",
-  "upstream_commit": "fc87d0478b043d787fa580a1beee5baf5367887f",
+  "upstream_commit": "03d50e13d4cb24bda8d900061988b088e9620b78",
   "source_paths": {
     "updatable.jq": "Modules/JavaScript/Kelee/Amap_remove_ads/kelee_updatable.jq",
     "search_poi_detail.jq": "Modules/JavaScript/Kelee/Amap_remove_ads/kelee_search_poi_detail.jq"
