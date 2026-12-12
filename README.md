@@ -20,6 +20,7 @@
 
 | 模块名称 | 作者 / 维护者 | 功能说明 | Egern | 更新时间 |
 | --- | --- | --- | --- | --- |
+| 盒马去广告（xingjiu29 版）🅗 | 原作者：[xingjiu29](https://github.com/xingjiu29/Freshippo)；[huangkouping](https://github.com/huangkouping)（Egern 适配） | 开屏、首页、搜索、购物车及我的页过滤；会员卡与工具栏可分别设置。每 6 小时同步。 | [安装](https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.yaml) | [同步状态](hema-xingjiu29-sync-status.json) |
 | 搜索去广告🅗 | [huangkouping](https://github.com/huangkouping) | 过滤百度、Bing、Google 搜索广告，保留 Google 域名重定向。 | [安装](https://raw.githubusercontent.com/huangkouping/egern/main/baidu-search-adblock.yaml) | 2026-11-01 |
 | 美团去广告🅗 | [huangkouping](https://github.com/huangkouping) | 清理美团 App 内匹配的广告及推广内容。 | [安装](https://raw.githubusercontent.com/huangkouping/egern/main/meituan-adblock.yaml) | 2026-11-19 |
 | 小羞片网站去广告🅗 | [huangkouping](https://github.com/huangkouping) | 清理指定网站的网页广告及部分视频播放广告。 | [安装](https://raw.githubusercontent.com/huangkouping/egern/main/attract-adblock.yaml) | 2026-11-03 |

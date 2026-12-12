@@ -1,0 +1,93 @@
+name: 盒马去广告（xingjiu29 版）🅗
+description: '开屏广告过滤，精简首页、搜索页、购物车和我的页。会员卡与常用工具栏可分别设置。
+
+  原作者 xingjiu29，huangkouping 适配 Egern，每 6 小时同步。
+
+  更新时间：2026-12-12 19:12（同步成功）'
+author: xingjiu29（原作者），huangkouping（Egern 适配）
+homepage: https://github.com/xingjiu29/Freshippo
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/62/87/c5/6287c516-8cb9-0605-796c-f33f1fb8acaf/AppIcon-0-1x_U007emarketing-0-8-0-sRGB-85-220-0.png/512x512bb.jpg
+compat_arguments:
+  mine_hide_member_card: 'true'
+  mine_hide_toolbar: 'true'
+compat_arguments_desc: 'mine_hide_member_card：设为 false 可恢复会员卡。
+
+  mine_hide_toolbar：设为 false 可恢复常用工具栏。'
+compat_arguments_schema:
+  mine_hide_member_card:
+    name: 隐藏会员卡
+    description: 设为 false 可恢复会员卡。
+    default_value: 'true'
+    options:
+    - 'true'
+    - 'false'
+  mine_hide_toolbar:
+    name: 隐藏常用工具栏
+    description: 设为 false 可恢复常用工具栏。
+    default_value: 'true'
+    options:
+    - 'true'
+    - 'false'
+scriptings:
+- http_response:
+    name: 盒马开屏
+    match: ^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.render\.querysinglepage/
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js
+    body_required: true
+    binary_body: false
+    timeout: 15
+    update_interval: 21600
+- http_response:
+    name: 盒马首页
+    match: ^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.render\.queryindexpage/
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js
+    body_required: true
+    binary_body: false
+    timeout: 15
+    update_interval: 21600
+    env:
+      _compat.$argument: '{"mine_hide_member_card":{{{mine_hide_member_card}}},"mine_hide_toolbar":{{{mine_hide_toolbar}}}}'
+- http_response:
+    name: 盒马搜索页
+    match: ^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.render\.querysearchpage/
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js
+    body_required: true
+    binary_body: false
+    timeout: 15
+    update_interval: 21600
+    env:
+      _compat.$argument: '{"mine_hide_member_card":{{{mine_hide_member_card}}},"mine_hide_toolbar":{{{mine_hide_toolbar}}}}'
+- http_response:
+    name: 盒马搜索底纹词
+    match: ^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.sg\.querysinglescene/
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js
+    body_required: true
+    binary_body: false
+    timeout: 15
+    update_interval: 21600
+    env:
+      _compat.$argument: '{"mine_hide_member_card":{{{mine_hide_member_card}}},"mine_hide_toolbar":{{{mine_hide_toolbar}}}}'
+- http_response:
+    name: 盒马我的页
+    match: ^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.render\.querymypage/
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js
+    body_required: true
+    binary_body: false
+    timeout: 15
+    update_interval: 21600
+    env:
+      _compat.$argument: '{"mine_hide_member_card":{{{mine_hide_member_card}}},"mine_hide_toolbar":{{{mine_hide_toolbar}}}}'
+- http_response:
+    name: 盒马底部瀑布流
+    match: ^https://acs-m\.freshippo\.com/gw/mtop\.wdk\.render\.querytabfeedstream/
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js
+    body_required: true
+    binary_body: false
+    timeout: 15
+    update_interval: 21600
+    env:
+      _compat.$argument: '{"mine_hide_member_card":{{{mine_hide_member_card}}},"mine_hide_toolbar":{{{mine_hide_toolbar}}}}'
+mitm:
+  hostnames:
+    includes:
+    - acs-m.freshippo.com

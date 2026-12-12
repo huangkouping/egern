@@ -1,0 +1,123 @@
+{
+  "module": {
+    "name": "盒马去广告（xingjiu29 版）🅗",
+    "description": "开屏广告过滤，精简首页、搜索页、购物车和我的页。会员卡与常用工具栏可分别设置。\n原作者 xingjiu29，huangkouping 适配 Egern，每 6 小时同步。",
+    "author": "xingjiu29（原作者），huangkouping（Egern 适配）",
+    "homepage": "https://github.com/xingjiu29/Freshippo",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/62/87/c5/6287c516-8cb9-0605-796c-f33f1fb8acaf/AppIcon-0-1x_U007emarketing-0-8-0-sRGB-85-220-0.png/512x512bb.jpg",
+    "compat_arguments": {
+      "mine_hide_member_card": "true",
+      "mine_hide_toolbar": "true"
+    },
+    "compat_arguments_desc": "mine_hide_member_card：设为 false 可恢复会员卡。\nmine_hide_toolbar：设为 false 可恢复常用工具栏。",
+    "compat_arguments_schema": {
+      "mine_hide_member_card": {
+        "name": "隐藏会员卡",
+        "description": "设为 false 可恢复会员卡。",
+        "default_value": "true",
+        "options": [
+          "true",
+          "false"
+        ]
+      },
+      "mine_hide_toolbar": {
+        "name": "隐藏常用工具栏",
+        "description": "设为 false 可恢复常用工具栏。",
+        "default_value": "true",
+        "options": [
+          "true",
+          "false"
+        ]
+      }
+    },
+    "scriptings": {
+      "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querysinglepage/": {
+        "http_response": {
+          "name": "盒马开屏",
+          "match": "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querysinglepage/",
+          "script_url": "https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js",
+          "body_required": true,
+          "binary_body": false,
+          "timeout": 15,
+          "update_interval": 21600
+        }
+      },
+      "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.queryindexpage/": {
+        "http_response": {
+          "name": "盒马首页",
+          "match": "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.queryindexpage/",
+          "script_url": "https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js",
+          "body_required": true,
+          "binary_body": false,
+          "timeout": 15,
+          "update_interval": 21600,
+          "env": {
+            "_compat.$argument": "{\"mine_hide_member_card\":{{{mine_hide_member_card}}},\"mine_hide_toolbar\":{{{mine_hide_toolbar}}}}"
+          }
+        }
+      },
+      "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querysearchpage/": {
+        "http_response": {
+          "name": "盒马搜索页",
+          "match": "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querysearchpage/",
+          "script_url": "https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js",
+          "body_required": true,
+          "binary_body": false,
+          "timeout": 15,
+          "update_interval": 21600,
+          "env": {
+            "_compat.$argument": "{\"mine_hide_member_card\":{{{mine_hide_member_card}}},\"mine_hide_toolbar\":{{{mine_hide_toolbar}}}}"
+          }
+        }
+      },
+      "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.sg\\.querysinglescene/": {
+        "http_response": {
+          "name": "盒马搜索底纹词",
+          "match": "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.sg\\.querysinglescene/",
+          "script_url": "https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js",
+          "body_required": true,
+          "binary_body": false,
+          "timeout": 15,
+          "update_interval": 21600,
+          "env": {
+            "_compat.$argument": "{\"mine_hide_member_card\":{{{mine_hide_member_card}}},\"mine_hide_toolbar\":{{{mine_hide_toolbar}}}}"
+          }
+        }
+      },
+      "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querymypage/": {
+        "http_response": {
+          "name": "盒马我的页",
+          "match": "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querymypage/",
+          "script_url": "https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js",
+          "body_required": true,
+          "binary_body": false,
+          "timeout": 15,
+          "update_interval": 21600,
+          "env": {
+            "_compat.$argument": "{\"mine_hide_member_card\":{{{mine_hide_member_card}}},\"mine_hide_toolbar\":{{{mine_hide_toolbar}}}}"
+          }
+        }
+      },
+      "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querytabfeedstream/": {
+        "http_response": {
+          "name": "盒马底部瀑布流",
+          "match": "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querytabfeedstream/",
+          "script_url": "https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js",
+          "body_required": true,
+          "binary_body": false,
+          "timeout": 15,
+          "update_interval": 21600,
+          "env": {
+            "_compat.$argument": "{\"mine_hide_member_card\":{{{mine_hide_member_card}}},\"mine_hide_toolbar\":{{{mine_hide_toolbar}}}}"
+          }
+        }
+      }
+    },
+    "mitm": {
+      "hostnames": {
+        "acs-m.freshippo.com": true
+      }
+    }
+  },
+  "script": "var url = $request.url;\nvar body = $response.body || \"\";\nvar text = typeof body === \"string\" ? body : \"\";\n\nfunction toBool(v, def) {\n  if (v === undefined || v === null || v === \"\") return def;\n  if (typeof v === \"boolean\") return v;\n  var s = String(v).toLowerCase().trim();\n  return s === \"true\" || s === \"1\" || s === \"yes\" || s === \"on\";\n}\n\nfunction getArg(name, def) {\n  try {\n    if (typeof $argument === \"undefined\" || $argument === null) return def;\n    if (typeof $argument === \"object\" && !Array.isArray($argument) && name in $argument) {\n      return toBool($argument[name], def);\n    }\n    if (typeof $argument === \"string\") {\n      var m = $argument.match(new RegExp('\"' + name + '\"\\\\s*:\\\\s*\"?([^\",}]+)\"?'));\n      if (m) return toBool(m[1], def);\n    }\n  } catch (e) {}\n  return def;\n}\n\nvar hideMemberCard = getArg(\"mine_hide_member_card\", true);\nvar hideToolbar = getArg(\"mine_hide_toolbar\", true);\n\nvar j;\ntry {\n  j = JSON.parse(text);\n} catch (e) {\n  $done({});\n  throw new Error(\"parse\");\n}\n\nvar BLOCK_TITLES = [\n  \"新人商品2023\",\n  \"新人三单券2023\",\n  \"搜索底纹\",\n  \"文字搜索发现\",\n  \"搜索热榜\",\n  \"互动专区1\",\n  \"三排圈\",\n  \"一拖四\"\n];\nif (hideMemberCard) BLOCK_TITLES.push(\"会员中心入口\");\nif (hideToolbar) BLOCK_TITLES.push(\"常用工具栏\");\n\nvar BLOCK_INNER = [\"双12\", \"今日疯抢\", \"轻松下厨房\"];\nvar SPLASH_BIZ = [\"poweron_ad\", \"powerOnAd\", \"startup\", \"explosion_screen\"];\nvar AD_FEED_TYPES = [\"3\"];\n\nvar removed = 0;\nvar handled = false;\n\nfunction matchAny(t, list) {\n  if (typeof t !== \"string\") return false;\n  for (var i = 0; i < list.length; i++) {\n    if (t.indexOf(list[i]) >= 0) return true;\n  }\n  return false;\n}\n\nfunction isAdFeedScene(sc) {\n  try {\n    var cs = sc.content;\n    if (!Array.isArray(cs)) return false;\n    for (var i = 0; i < cs.length; i++) {\n      var t = String(cs[i].feedStreamType || \"\");\n      if (matchAny(t, AD_FEED_TYPES)) return true;\n    }\n  } catch (e) {}\n  return false;\n}\n\nfunction innerHit(o) {\n  try {\n    var s = JSON.stringify(o);\n    if (s.length > 60000) return false;\n    return matchAny(s, BLOCK_INNER);\n  } catch (e) {}\n  return false;\n}\n\nfunction dropFromArray(arr) {\n  var n = 0;\n  for (var i = arr.length - 1; i >= 0; i--) {\n    var el = arr[i];\n    if (!el || typeof el !== \"object\") continue;\n    if (matchAny(el.title, BLOCK_TITLES) || (el.title && matchAny(String(el.title), BLOCK_INNER))) {\n      arr.splice(i, 1);\n      n++;\n      continue;\n    }\n    if (el.bizCode === \"bottom_feed_stream\" && isAdFeedScene(el)) {\n      arr.splice(i, 1);\n      n++;\n      continue;\n    }\n    if (Array.isArray(el.subScenes)) {\n      for (var k = el.subScenes.length - 1; k >= 0; k--) {\n        if (innerHit(el.subScenes[k])) {\n          el.subScenes.splice(k, 1);\n          n++;\n        }\n      }\n    }\n  }\n  return n;\n}\n\nif (url.indexOf(\"querysinglepage\") >= 0) {\n  var scenes = (j.data || {}).scenes;\n  if (Array.isArray(scenes)) {\n    for (var s = scenes.length - 1; s >= 0; s--) {\n      var code = \"\";\n      try {\n        code = String(scenes[s].bizCode || \"\");\n      } catch (e) {}\n      if (matchAny(code, SPLASH_BIZ)) {\n        scenes.splice(s, 1);\n        removed++;\n      }\n    }\n  }\n  handled = true;\n  console.log(\"HEMA_SPLASH removed=\" + removed);\n}\n\nif (!handled && url.indexOf(\"querytabfeedstream\") >= 0) {\n  var pageName = \"\";\n  try {\n    pageName = String((j.data || {}).pageName || \"\");\n  } catch (e) {}\n  if ((pageName.indexOf(\"购物车\") >= 0 || pageName.indexOf(\"我的\") >= 0) && Array.isArray((j.data || {}).scenes)) {\n    removed = j.data.scenes.length;\n    j.data.scenes = [];\n    handled = true;\n    console.log(\"HEMA_FEED cleared=\" + pageName + \"|\" + removed);\n  }\n}\n\nif (!handled) {\n  (function walk(o, depth) {\n    if (!o || typeof o !== \"object\" || depth > 10) return;\n    if (Array.isArray(o)) {\n      removed += dropFromArray(o);\n      for (var i = 0; i < o.length; i++) walk(o[i], depth + 1);\n      return;\n    }\n    for (var key in o) walk(o[key], depth + 1);\n  })(j, 0);\n  console.log(\"HEMA_REMOVE removed=\" + removed + \" url=\" + url.slice(0, 50));\n}\n\n$done({ body: JSON.stringify(j) });\n"
+}
