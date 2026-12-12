@@ -18,6 +18,7 @@ MODULE = ROOT / f"{STEM}.yaml"
 SCRIPT = ROOT / f"{STEM}.js"
 BASE = ROOT / "scripts/freshippo-xingjiu29-base.json"
 STATUS = ROOT / "hema-xingjiu29-sync-status.json"
+ADAPTER = ROOT / "scripts/freshippo-xingjiu29-adapter.js"
 RAW = "https://raw.githubusercontent.com/"
 SWITCHES = {"mine_hide_member_card": "会员卡", "mine_hide_toolbar": "常用工具栏"}
 MISSING = object()
@@ -60,22 +61,22 @@ def convert(plugin):
         if fields["script-path"] != RAW + SOURCE + "/refs/heads/main/Freeshippo.js":
             raise ValueError("Unexpected upstream script URL")
         match = match.replace(r"\/", "/")
+        match = "(?i)" + match.removesuffix("/") + r"(?:/|\?|$)"
         re.compile(match)
         if match in rules:
             raise ValueError("Duplicate response match")
         rule = {
             "name": fields["tag"], "match": match,
-            "script_url": RAW + f"huangkouping/egern/main/{SCRIPT.name}",
+            "script_url": RAW + f"huangkouping/egern/main/{SCRIPT.name}?v=native-1",
             "body_required": {"true": True, "false": False}[fields["requires-body"]],
             "binary_body": {"true": True, "false": False}[fields["binary-body-mode"]],
             "timeout": int(fields["timeout"]), "update_interval": 21600,
+            "max_size": 8 * 1024 * 1024,
         }
         if "argument" in fields:
             if fields["argument"] != "[" + ",".join("{" + key + "}" for key in SWITCHES) + "]":
                 raise ValueError("Unexpected Loon argument mapping")
-            rule["env"] = {"_compat.$argument": "{" + ",".join(
-                '"' + key + '":{{{' + key + '}}}' for key in SWITCHES
-            ) + "}"}
+            rule["env"] = {key: "{{{" + key + "}}}" for key in SWITCHES}
         rules[match] = {"http_response": rule}
     if not rules or len(sections["MitM"]) != 1:
         raise ValueError("Missing response rules or MITM host")
@@ -85,7 +86,7 @@ def convert(plugin):
         raise ValueError("Unexpected MITM hostname")
     return {
         "name": "盒马去广告（xingjiu29 版）🅗",
-        "description": "开屏广告过滤，精简首页、搜索页、购物车和我的页。会员卡与常用工具栏可分别设置。\n原作者 xingjiu29，huangkouping 适配 Egern，每 6 小时同步。",
+        "description": "开屏广告过滤，精简首页、搜索页、购物车和我的页。会员卡与常用工具栏可分别设置。\n原作者 xingjiu29，huangkouping 适配 Egern 原生响应脚本，每 6 小时同步。",
         "author": "xingjiu29（原作者），huangkouping（Egern 适配）",
         "homepage": "https://github.com/" + SOURCE,
         "icon": meta["icon"],
@@ -155,18 +156,24 @@ def synchronize():
         upstream_js = fetch(f"{RAW}{SOURCE}/{ref}/Freeshippo.js")
         base = json.loads(BASE.read_text()) if BASE.exists() else None
         local = current_module() if base else None
-        local_js = SCRIPT.read_text() if base else upstream_js
+        published = SCRIPT.read_text() if base else ""
+        prefix, suffix = ADAPTER.read_text().split("// UPSTREAM_SCRIPT\n")
+        if published.startswith(prefix) and published.endswith(suffix):
+            local_js = published[len(prefix):-len(suffix)]
+        else:
+            local_js = published if base else upstream_js
         module = merge(base["module"], local, incoming) if base else incoming
-        code = validate_script(base["script"], local_js, upstream_js) if base else validate_script(
-            upstream_js, upstream_js, upstream_js
-        )
+        merged_script = validate_script(base["script"] if base else upstream_js, local_js, upstream_js)
+        code = prefix + merged_script + suffix
+        subprocess.run(["node", "--input-type=module", "--check"], input=code, text=True,
+                       check=True, timeout=15)
         if not module["scriptings"] or not module["mitm"]["hostnames"]:
             raise ValueError("Empty merged rules")
         for match, entry in module["scriptings"].items():
             re.compile(match)
             if entry["http_response"]["match"] != match:
                 raise ValueError("Mismatched response expression")
-        if module != local or code != local_js:
+        if module != local or code != published:
             stamp = now[:16].replace("T", " ")
             status["last_updated"] = stamp
             module = {**module, "description": module["description"] + f"\n更新时间：{stamp}（同步成功）",

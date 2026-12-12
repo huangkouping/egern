@@ -1,7 +1,7 @@
 {
   "module": {
     "name": "盒马去广告（xingjiu29 版）🅗",
-    "description": "开屏广告过滤，精简首页、搜索页、购物车和我的页。会员卡与常用工具栏可分别设置。\n原作者 xingjiu29，huangkouping 适配 Egern，每 6 小时同步。",
+    "description": "开屏广告过滤，精简首页、搜索页、购物车和我的页。会员卡与常用工具栏可分别设置。\n原作者 xingjiu29，huangkouping 适配 Egern 原生响应脚本，每 6 小时同步。",
     "author": "xingjiu29（原作者），huangkouping（Egern 适配）",
     "homepage": "https://github.com/xingjiu29/Freshippo",
     "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/62/87/c5/6287c516-8cb9-0605-796c-f33f1fb8acaf/AppIcon-0-1x_U007emarketing-0-8-0-sRGB-85-220-0.png/512x512bb.jpg",
@@ -31,84 +31,95 @@
       }
     },
     "scriptings": {
-      "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querysinglepage/": {
+      "(?i)^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querysinglepage(?:/|\\?|$)": {
         "http_response": {
           "name": "盒马开屏",
-          "match": "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querysinglepage/",
-          "script_url": "https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js",
+          "match": "(?i)^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querysinglepage(?:/|\\?|$)",
+          "script_url": "https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js?v=native-1",
           "body_required": true,
           "binary_body": false,
           "timeout": 15,
-          "update_interval": 21600
+          "update_interval": 21600,
+          "max_size": 8388608
         }
       },
-      "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.queryindexpage/": {
+      "(?i)^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.queryindexpage(?:/|\\?|$)": {
         "http_response": {
           "name": "盒马首页",
-          "match": "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.queryindexpage/",
-          "script_url": "https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js",
+          "match": "(?i)^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.queryindexpage(?:/|\\?|$)",
+          "script_url": "https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js?v=native-1",
           "body_required": true,
           "binary_body": false,
           "timeout": 15,
           "update_interval": 21600,
+          "max_size": 8388608,
           "env": {
-            "_compat.$argument": "{\"mine_hide_member_card\":{{{mine_hide_member_card}}},\"mine_hide_toolbar\":{{{mine_hide_toolbar}}}}"
+            "mine_hide_member_card": "{{{mine_hide_member_card}}}",
+            "mine_hide_toolbar": "{{{mine_hide_toolbar}}}"
           }
         }
       },
-      "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querysearchpage/": {
+      "(?i)^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querysearchpage(?:/|\\?|$)": {
         "http_response": {
           "name": "盒马搜索页",
-          "match": "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querysearchpage/",
-          "script_url": "https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js",
+          "match": "(?i)^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querysearchpage(?:/|\\?|$)",
+          "script_url": "https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js?v=native-1",
           "body_required": true,
           "binary_body": false,
           "timeout": 15,
           "update_interval": 21600,
+          "max_size": 8388608,
           "env": {
-            "_compat.$argument": "{\"mine_hide_member_card\":{{{mine_hide_member_card}}},\"mine_hide_toolbar\":{{{mine_hide_toolbar}}}}"
+            "mine_hide_member_card": "{{{mine_hide_member_card}}}",
+            "mine_hide_toolbar": "{{{mine_hide_toolbar}}}"
           }
         }
       },
-      "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.sg\\.querysinglescene/": {
+      "(?i)^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.sg\\.querysinglescene(?:/|\\?|$)": {
         "http_response": {
           "name": "盒马搜索底纹词",
-          "match": "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.sg\\.querysinglescene/",
-          "script_url": "https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js",
+          "match": "(?i)^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.sg\\.querysinglescene(?:/|\\?|$)",
+          "script_url": "https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js?v=native-1",
           "body_required": true,
           "binary_body": false,
           "timeout": 15,
           "update_interval": 21600,
+          "max_size": 8388608,
           "env": {
-            "_compat.$argument": "{\"mine_hide_member_card\":{{{mine_hide_member_card}}},\"mine_hide_toolbar\":{{{mine_hide_toolbar}}}}"
+            "mine_hide_member_card": "{{{mine_hide_member_card}}}",
+            "mine_hide_toolbar": "{{{mine_hide_toolbar}}}"
           }
         }
       },
-      "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querymypage/": {
+      "(?i)^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querymypage(?:/|\\?|$)": {
         "http_response": {
           "name": "盒马我的页",
-          "match": "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querymypage/",
-          "script_url": "https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js",
+          "match": "(?i)^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querymypage(?:/|\\?|$)",
+          "script_url": "https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js?v=native-1",
           "body_required": true,
           "binary_body": false,
           "timeout": 15,
           "update_interval": 21600,
+          "max_size": 8388608,
           "env": {
-            "_compat.$argument": "{\"mine_hide_member_card\":{{{mine_hide_member_card}}},\"mine_hide_toolbar\":{{{mine_hide_toolbar}}}}"
+            "mine_hide_member_card": "{{{mine_hide_member_card}}}",
+            "mine_hide_toolbar": "{{{mine_hide_toolbar}}}"
           }
         }
       },
-      "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querytabfeedstream/": {
+      "(?i)^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querytabfeedstream(?:/|\\?|$)": {
         "http_response": {
           "name": "盒马底部瀑布流",
-          "match": "^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querytabfeedstream/",
-          "script_url": "https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js",
+          "match": "(?i)^https://acs-m\\.freshippo\\.com/gw/mtop\\.wdk\\.render\\.querytabfeedstream(?:/|\\?|$)",
+          "script_url": "https://raw.githubusercontent.com/huangkouping/egern/main/hema-xingjiu29-adblock.js?v=native-1",
           "body_required": true,
           "binary_body": false,
           "timeout": 15,
           "update_interval": 21600,
+          "max_size": 8388608,
           "env": {
-            "_compat.$argument": "{\"mine_hide_member_card\":{{{mine_hide_member_card}}},\"mine_hide_toolbar\":{{{mine_hide_toolbar}}}}"
+            "mine_hide_member_card": "{{{mine_hide_member_card}}}",
+            "mine_hide_toolbar": "{{{mine_hide_toolbar}}}"
           }
         }
       }
