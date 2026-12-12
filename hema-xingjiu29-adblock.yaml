@@ -1,9 +1,8 @@
 name: 盒马去广告（xingjiu29 版）🅗
-description: '开屏广告过滤，精简首页、搜索页、购物车和我的页。会员卡与常用工具栏可分别设置。
-
+description: |-
+  开屏广告过滤，精简首页、搜索页、购物车和我的页。会员卡与常用工具栏可分别设置。
   原作者 xingjiu29，huangkouping 适配 Egern 原生响应脚本，每 6 小时同步。
-
-  更新时间：2026-12-12 19:17（同步成功）'
+  更新时间：2026-12-12 19:17（同步成功）
 author: xingjiu29（原作者），huangkouping（Egern 适配）
 homepage: https://github.com/huangkouping/egern
 icon: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/62/87/c5/6287c516-8cb9-0605-796c-f33f1fb8acaf/AppIcon-0-1x_U007emarketing-0-8-0-sRGB-85-220-0.png/512x512bb.jpg
