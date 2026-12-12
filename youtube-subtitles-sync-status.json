@@ -1,47 +1,47 @@
 {
   "status": "ok",
   "mode": "official-release-yaml",
-  "last_checked": "2026-12-11 23:47",
-  "last_success": "2026-12-11 23:47",
-  "last_updated": "2026-11-04 03:48",
+  "last_checked": "2026-12-12 17:55",
+  "last_success": "2026-12-12 17:55",
+  "last_updated": "2026-12-12 17:55",
   "upstream_url": "https://github.com/DualSubs/YouTube/releases/latest/download/DualSubs.YouTube.yaml",
-  "resolved_url": "https://release-assets.githubusercontent.com/github-production-release-asset/600942223/f6521a41-25a2-4975-8d63-d647bfefb8e0?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-11T16%3A47%3A28Z&rscd=attachment%3B+filename%3DDualSubs.YouTube.yaml&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-11T15%3A46%3A55Z&ske=2026-12-11T16%3A47%3A28Z&sks=b&skv=2018-11-09&sig=synvQWT62WX81YO0v%2BprbR74js3do5Gyjtjpv%2BXr2Qk%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzAwNDM0OCwibmJmIjoxNzk3MDA0MDQ4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.XNSd1C92UEfgueo8HbY031uvYQ_Es_ASCvX7aBFyxvw&response-content-disposition=attachment%3B%20filename%3DDualSubs.YouTube.yaml&response-content-type=application%2Foctet-stream",
-  "upstream_version": "v1.6.0",
-  "upstream_sha256": "d0baf8d7742505af18a2a51650e18948dc8d1b2b30ed605a922943b3c8da39a9",
+  "resolved_url": "https://release-assets.githubusercontent.com/github-production-release-asset/600942223/b772a048-d5ec-4ba9-be2c-c89b82bba2d0?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-12T10%3A32%3A41Z&rscd=attachment%3B+filename%3DDualSubs.YouTube.yaml&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-12T09%3A31%3A42Z&ske=2026-12-12T10%3A32%3A41Z&sks=b&skv=2018-11-09&sig=dInoFHNO57aTs67hu3A531sZ7S%2FY%2B6lvTVGm1QiZODY%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzA2OTYwNiwibmJmIjoxNzk3MDY5MzA2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.-ab0ihiVG3nLcgxXvdiBgsfH2KjjbcY4qzZir31Mto4&response-content-disposition=attachment%3B%20filename%3DDualSubs.YouTube.yaml&response-content-type=application%2Foctet-stream",
+  "upstream_version": "v1.6.1",
+  "upstream_sha256": "7dcec5ae56d233d6ade6c1b319920c424d30427adcbd6009d28b8e0b5c2dd1b2",
   "dependencies": [
     {
       "url": "https://github.com/DualSubs/Universal/releases/latest/download/Composite.Subtitles.response.bundle.js",
-      "resolved_url": "https://release-assets.githubusercontent.com/github-production-release-asset/464462478/ab7eef07-8835-4106-9f27-c4ef3590f06c?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-11T16%3A24%3A38Z&rscd=attachment%3B+filename%3DComposite.Subtitles.response.bundle.js&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-11T15%3A24%3A27Z&ske=2026-12-11T16%3A24%3A38Z&sks=b&skv=2018-11-09&sig=HAcLCq6JpAkeppVfBnUHmd7%2BlZMg3YFSO%2Bfg115Pa8o%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzAwNDM0OCwibmJmIjoxNzk3MDA0MDQ4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.XNSd1C92UEfgueo8HbY031uvYQ_Es_ASCvX7aBFyxvw&response-content-disposition=attachment%3B%20filename%3DComposite.Subtitles.response.bundle.js&response-content-type=application%2Foctet-stream",
-      "sha256": "b82ed7f7647edc96a22994a1677686985d799f73d665c384b85fed4ded029b4f",
-      "bytes": 65497
+      "resolved_url": "https://release-assets.githubusercontent.com/github-production-release-asset/464462478/c39a6ae1-054a-4f63-b471-77cd90e07abc?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-12T10%3A50%3A00Z&rscd=attachment%3B+filename%3DComposite.Subtitles.response.bundle.js&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-12T09%3A49%3A34Z&ske=2026-12-12T10%3A50%3A00Z&sks=b&skv=2018-11-09&sig=SnMOTBywi9S%2Br%2FFvC7rlbKGBrm2WuZ42%2BcnPSljllR8%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzA2OTYwNywibmJmIjoxNzk3MDY5MzA3LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.d8TNDB2yBvUq__2M8_1KbIFydADysY9EU9yFlWFi4BA&response-content-disposition=attachment%3B%20filename%3DComposite.Subtitles.response.bundle.js&response-content-type=application%2Foctet-stream",
+      "sha256": "08ebbba8f1ab77c620894291f379e88a81988cdf115fdfa0740963efac03eb04",
+      "bytes": 65498
     },
     {
       "url": "https://github.com/DualSubs/Universal/releases/latest/download/Translate.response.bundle.js",
-      "resolved_url": "https://release-assets.githubusercontent.com/github-production-release-asset/464462478/a86be811-dc34-4582-b7e4-228b7262db74?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-11T16%3A47%3A53Z&rscd=attachment%3B+filename%3DTranslate.response.bundle.js&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-11T15%3A46%3A55Z&ske=2026-12-11T16%3A47%3A53Z&sks=b&skv=2018-11-09&sig=u0olg7xxaahQ%2Bhy%2FEARvVCXXfywnXQ7eqj13lzal5CU%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzAwNDM0OCwibmJmIjoxNzk3MDA0MDQ4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.XNSd1C92UEfgueo8HbY031uvYQ_Es_ASCvX7aBFyxvw&response-content-disposition=attachment%3B%20filename%3DTranslate.response.bundle.js&response-content-type=application%2Foctet-stream",
-      "sha256": "a11993d3df9ea747492e0df6f2ceb1dbb708bdcfd285d9901ce8a0bd460b3fdb",
-      "bytes": 125683
+      "resolved_url": "https://release-assets.githubusercontent.com/github-production-release-asset/464462478/c8bbf80f-92c7-413b-80ae-889d0f07b2dd?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-12T10%3A50%3A45Z&rscd=attachment%3B+filename%3DTranslate.response.bundle.js&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-12T09%3A49%3A57Z&ske=2026-12-12T10%3A50%3A45Z&sks=b&skv=2018-11-09&sig=0wylj6B3ldC%2F8DZOv7uIft53lhEwd3mzmFawMLJAHSE%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzA2OTYwNywibmJmIjoxNzk3MDY5MzA3LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.d8TNDB2yBvUq__2M8_1KbIFydADysY9EU9yFlWFi4BA&response-content-disposition=attachment%3B%20filename%3DTranslate.response.bundle.js&response-content-type=application%2Foctet-stream",
+      "sha256": "7b2c88c1466c6b74609d3121436b8863405667f34ce10eeaecf37ed53e8c109f",
+      "bytes": 125684
     },
     {
-      "url": "https://github.com/DualSubs/YouTube/releases/download/v1.6.0/DualSubs.YouTube.PreferencePanes.json",
-      "resolved_url": "https://release-assets.githubusercontent.com/github-production-release-asset/600942223/c7ab1bf5-0e32-4049-b381-722aeaa643d0?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-11T16%3A22%3A44Z&rscd=attachment%3B+filename%3DDualSubs.YouTube.PreferencePanes.json&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-11T15%3A22%3A26Z&ske=2026-12-11T16%3A22%3A44Z&sks=b&skv=2018-11-09&sig=agC2yE4T2GGu7d9hMOvUOkj5vH%2BxQVUulQwhRfaucdE%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzAwNDM0OCwibmJmIjoxNzk3MDA0MDQ4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.XNSd1C92UEfgueo8HbY031uvYQ_Es_ASCvX7aBFyxvw&response-content-disposition=attachment%3B%20filename%3DDualSubs.YouTube.PreferencePanes.json&response-content-type=application%2Foctet-stream",
+      "url": "https://github.com/DualSubs/YouTube/releases/download/v1.6.1/DualSubs.YouTube.PreferencePanes.json",
+      "resolved_url": "https://release-assets.githubusercontent.com/github-production-release-asset/600942223/17de6bef-d915-4077-a217-7fb9c9a7ee3d?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-12T10%3A54%3A34Z&rscd=attachment%3B+filename%3DDualSubs.YouTube.PreferencePanes.json&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-12T09%3A53%3A59Z&ske=2026-12-12T10%3A54%3A34Z&sks=b&skv=2018-11-09&sig=lQyfgRPG5e7X6qv0ginqmMqwHKMitwYnTR1EqLtjK0I%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzA2OTYwNiwibmJmIjoxNzk3MDY5MzA2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.-ab0ihiVG3nLcgxXvdiBgsfH2KjjbcY4qzZir31Mto4&response-content-disposition=attachment%3B%20filename%3DDualSubs.YouTube.PreferencePanes.json&response-content-type=application%2Foctet-stream",
       "sha256": "f0fd4167c7c9f23efdf189a30674f02daf29ba085a7afce2d74ea244b1780967",
       "bytes": 1953
     },
     {
-      "url": "https://github.com/DualSubs/YouTube/releases/download/v1.6.0/request.bundle.js",
-      "resolved_url": "https://release-assets.githubusercontent.com/github-production-release-asset/600942223/a5137ec7-72f9-4f24-8f3d-b9aaab764f24?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-11T16%3A47%3A15Z&rscd=attachment%3B+filename%3Drequest.bundle.js&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-11T15%3A46%3A18Z&ske=2026-12-11T16%3A47%3A15Z&sks=b&skv=2018-11-09&sig=ER1jg2CbANU%2Fy3ivK%2BZs1KQwyQ%2F7cXasw6GBh4L5tcs%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzAwNDM0OCwibmJmIjoxNzk3MDA0MDQ4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.XNSd1C92UEfgueo8HbY031uvYQ_Es_ASCvX7aBFyxvw&response-content-disposition=attachment%3B%20filename%3Drequest.bundle.js&response-content-type=application%2Foctet-stream",
-      "sha256": "9950e808cb22b612d363d636d4ed45f3fc96e81f9ba7cf94518bd77b327bb592",
+      "url": "https://github.com/DualSubs/YouTube/releases/download/v1.6.1/request.bundle.js",
+      "resolved_url": "https://release-assets.githubusercontent.com/github-production-release-asset/600942223/dcae993a-8bfa-4b73-9241-f7bcb83907d3?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-12T10%3A54%3A11Z&rscd=attachment%3B+filename%3Drequest.bundle.js&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-12T09%3A53%3A58Z&ske=2026-12-12T10%3A54%3A11Z&sks=b&skv=2018-11-09&sig=PWQX32IGmGov9AQ0N55ExIQCGgD2Oz8tBkqo516IVEA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzA2OTYwNiwibmJmIjoxNzk3MDY5MzA2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.-ab0ihiVG3nLcgxXvdiBgsfH2KjjbcY4qzZir31Mto4&response-content-disposition=attachment%3B%20filename%3Drequest.bundle.js&response-content-type=application%2Foctet-stream",
+      "sha256": "fc24de504bf78d9b5064bbce603cd9b86ddd817441d6298e4d242874c94b2804",
       "bytes": 82611
     },
     {
-      "url": "https://github.com/DualSubs/YouTube/releases/download/v1.6.0/response.bundle.js",
-      "resolved_url": "https://release-assets.githubusercontent.com/github-production-release-asset/600942223/69bd9bc0-ba86-4f64-89c3-c62a723d7753?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-11T16%3A47%3A05Z&rscd=attachment%3B+filename%3Dresponse.bundle.js&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-11T15%3A46%3A09Z&ske=2026-12-11T16%3A47%3A05Z&sks=b&skv=2018-11-09&sig=UK3M6k2eaYJZP5gyX9DY%2FEAZhl0g5rN3Z%2BVAhIARc8E%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzAwNDM0OCwibmJmIjoxNzk3MDA0MDQ4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.XNSd1C92UEfgueo8HbY031uvYQ_Es_ASCvX7aBFyxvw&response-content-disposition=attachment%3B%20filename%3Dresponse.bundle.js&response-content-type=application%2Foctet-stream",
-      "sha256": "fb720a3828fcb80ca716fe38ab75c08292fe73e8c166653e56263f3eb5614502",
+      "url": "https://github.com/DualSubs/YouTube/releases/download/v1.6.1/response.bundle.js",
+      "resolved_url": "https://release-assets.githubusercontent.com/github-production-release-asset/600942223/f4bf884a-d222-45f0-9e41-9c5a4603603e?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-12T10%3A51%3A21Z&rscd=attachment%3B+filename%3Dresponse.bundle.js&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-12T09%3A51%3A08Z&ske=2026-12-12T10%3A51%3A21Z&sks=b&skv=2018-11-09&sig=oOIHmG9NX1uCDNUztE6lg%2FKC5T%2Fc1GTvanrkcmrTnEo%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzA2OTYwNywibmJmIjoxNzk3MDY5MzA3LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.d8TNDB2yBvUq__2M8_1KbIFydADysY9EU9yFlWFi4BA&response-content-disposition=attachment%3B%20filename%3Dresponse.bundle.js&response-content-type=application%2Foctet-stream",
+      "sha256": "5087ae88308cefa242e4896438318c3788c4c982f9b51927ea7eeef35b26d835",
       "bytes": 71255
     },
     {
-      "url": "https://github.com/NSNanoCat/PreferencePanes/releases/download/v1.3.1/api.js",
-      "resolved_url": "https://release-assets.githubusercontent.com/github-production-release-asset/1359292699/c7cb4335-f420-43a2-af51-2fef7ab17884?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-11T16%3A47%3A06Z&rscd=attachment%3B+filename%3Dapi.js&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-11T15%3A46%3A24Z&ske=2026-12-11T16%3A47%3A06Z&sks=b&skv=2018-11-09&sig=dAoqVa0KyRj7E88AxhvYRWOTsQi1Ou37eVNrB3Zq%2B5M%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzAwNDM0OCwibmJmIjoxNzk3MDA0MDQ4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.XNSd1C92UEfgueo8HbY031uvYQ_Es_ASCvX7aBFyxvw&response-content-disposition=attachment%3B%20filename%3Dapi.js&response-content-type=application%2Foctet-stream",
+      "url": "https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/api.js",
+      "resolved_url": "https://release-assets.githubusercontent.com/github-production-release-asset/1359292699/b5c3bc95-c929-45b1-8e35-1424039884cd?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-12T10%3A50%3A41Z&rscd=attachment%3B+filename%3Dapi.js&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-12T09%3A49%3A51Z&ske=2026-12-12T10%3A50%3A41Z&sks=b&skv=2018-11-09&sig=v5PQ7YvTgQr7UjrtM5v3uhrODu2XCBDqDTR%2B7ylyaJE%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzA2OTYwNywibmJmIjoxNzk3MDY5MzA3LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.d8TNDB2yBvUq__2M8_1KbIFydADysY9EU9yFlWFi4BA&response-content-disposition=attachment%3B%20filename%3Dapi.js&response-content-type=application%2Foctet-stream",
       "sha256": "2892d3dbc2544207faf73a6f46f11b6247d6f0ac994a79a6159a993eb57db13e",
       "bytes": 56479
     }
@@ -50,24 +50,24 @@
   "ui_version": "20261101-1",
   "ui_sources": {
     "youtube-subtitles-ui-request.js": {
-      "upstream_url": "https://github.com/DualSubs/YouTube/releases/download/v1.6.0/request.bundle.js",
-      "source_sha256": "9950e808cb22b612d363d636d4ed45f3fc96e81f9ba7cf94518bd77b327bb592",
-      "script_sha256": "95191481559cdd2e4797c2f6ebe68c2207f952b804b4e3db54f348bfc13934ca"
+      "upstream_url": "https://github.com/DualSubs/YouTube/releases/download/v1.6.1/request.bundle.js",
+      "source_sha256": "fc24de504bf78d9b5064bbce603cd9b86ddd817441d6298e4d242874c94b2804",
+      "script_sha256": "fb71cb7965c29e17a1ee6ee7fda8a617bfb5b6b8a21a12e911c34fab374fa253"
     },
     "youtube-subtitles-ui-response.js": {
-      "upstream_url": "https://github.com/DualSubs/YouTube/releases/download/v1.6.0/response.bundle.js",
-      "source_sha256": "fb720a3828fcb80ca716fe38ab75c08292fe73e8c166653e56263f3eb5614502",
-      "script_sha256": "2ae6c9a550701ea4fac032116826a458a31813d304a8ed627a28b7993f34e854"
+      "upstream_url": "https://github.com/DualSubs/YouTube/releases/download/v1.6.1/response.bundle.js",
+      "source_sha256": "5087ae88308cefa242e4896438318c3788c4c982f9b51927ea7eeef35b26d835",
+      "script_sha256": "67f2cd0400ea85a2ca568f9d41506a80589fcc8f0bf33f3b5e1240281de340b0"
     },
     "youtube-subtitles-ui-composite.js": {
       "upstream_url": "https://github.com/DualSubs/Universal/releases/latest/download/Composite.Subtitles.response.bundle.js",
-      "source_sha256": "b82ed7f7647edc96a22994a1677686985d799f73d665c384b85fed4ded029b4f",
-      "script_sha256": "68281a6c0755e65f011811196462ae6b6ec90cfad3aedca4240683b2e3615f5c"
+      "source_sha256": "08ebbba8f1ab77c620894291f379e88a81988cdf115fdfa0740963efac03eb04",
+      "script_sha256": "de93fd7dbc179f39b6f83e3c904c36936ee6063addac8563195b01895c2c9648"
     },
     "youtube-subtitles-ui-translate.js": {
       "upstream_url": "https://github.com/DualSubs/Universal/releases/latest/download/Translate.response.bundle.js",
-      "source_sha256": "a11993d3df9ea747492e0df6f2ceb1dbb708bdcfd285d9901ce8a0bd460b3fdb",
-      "script_sha256": "0b2288ef93b1b2102a4e7323761d412974e45daf6484acc4318eb5c74f60c6aa"
+      "source_sha256": "7b2c88c1466c6b74609d3121436b8863405667f34ce10eeaecf37ed53e8c109f",
+      "script_sha256": "50ba847b9445cc1501f7b0b82f2f7509c87498d18a4a3d7c1adaf899fe420c05"
     }
   },
   "scope": "Official release rules and original script bodies retained; Chinese native parameter UI and priority selection added."

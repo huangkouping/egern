@@ -1,9 +1,9 @@
 name: YouTube双语翻译🅗
 description: |-
-  官方版本：v1.6.0
+  官方版本：v1.6.1
   YouTube 增强及双语字幕(歌词)
-  同步状态：官方发布版同步正常；最近检查：2026-12-11 23:47
-  更新时间：2026-11-04 03:48
+  同步状态：官方发布版同步正常；最近检查：2026-12-12 17:55
+  更新时间：2026-12-12 17:55
 compat_arguments:
   Type: Official
   Types: Translate
@@ -25,23 +25,23 @@ rules:
     policy: REJECT
 map_locals:
 - match: ^https:\/\/dualsubs\.github\.io\/api\/YouTube(?:\?.*)?$
-  to: https://github.com/DualSubs/YouTube/releases/download/v1.6.0/DualSubs.YouTube.PreferencePanes.json
+  to: https://github.com/DualSubs/YouTube/releases/download/v1.6.1/DualSubs.YouTube.PreferencePanes.json
   status_code: 200
   headers:
     Content-Type: application/json; charset=utf-8
     Cache-Control: no-store
-    X-PreferencePanes-Version: 1.6.0
+    X-PreferencePanes-Version: 1.6.1
 scriptings:
 - http_request:
     name: PreferencePanes.API
     match: ^https:\/\/dualsubs\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$
-    script_url: https://github.com/NSNanoCat/PreferencePanes/releases/download/v1.3.1/api.js
+    script_url: https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/api.js
     max_size: 65536
     body_required: true
 - http_request:
     name: 🍿️ DualSubs.YouTube.Player.request.json
     match: ^https?:\/\/(www|m|tv)\.youtube\.com\/youtubei\/v1\/player(\?.+)?$
-    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-request.js?v=95191481559c
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-request.js?v=fb71cb7965c2
     env:
       _compat.$argument: Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true
@@ -49,7 +49,7 @@ scriptings:
 - http_response:
     name: 🍿️ DualSubs.YouTube.Player.response.json
     match: ^https?:\/\/(www|m|tv)\.youtube\.com\/youtubei\/v1\/player(\?.+)?$
-    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-response.js?v=2ae6c9a55070
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-response.js?v=67f2cd0400ea
     env:
       _compat.$argument: Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true
@@ -57,7 +57,7 @@ scriptings:
 - http_request:
     name: 🍿️ DualSubs.YouTube.Player.request.proto
     match: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(\?.+)?$
-    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-request.js?v=95191481559c
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-request.js?v=fb71cb7965c2
     env:
       _compat.$argument: Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true
@@ -66,7 +66,7 @@ scriptings:
 - http_response:
     name: 🍿️ DualSubs.YouTube.Player.response.proto
     match: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(\?.+)?$
-    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-response.js?v=2ae6c9a55070
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-response.js?v=67f2cd0400ea
     env:
       _compat.$argument: Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true
@@ -75,7 +75,7 @@ scriptings:
 - http_response:
     name: 🍿️ DualSubs.YouTube.GetWatch.response.proto
     match: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/get_watch(\?.+)?$
-    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-response.js?v=2ae6c9a55070
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-response.js?v=67f2cd0400ea
     env:
       _compat.$argument: Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true
@@ -84,14 +84,14 @@ scriptings:
 - http_request:
     name: 🍿️ DualSubs.YouTube.TimedText.request
     match: ^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext(\?.+)?$
-    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-request.js?v=95191481559c
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-request.js?v=fb71cb7965c2
     env:
       _compat.$argument: Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     update_interval: 21600
 - http_response:
     name: 🍿️ DualSubs.YouTube.Composite.TimedText.response
     match: ^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext\?(.*)subtype=(Official|External)
-    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-composite.js?v=68281a6c0755
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-composite.js?v=de93fd7dbc17
     env:
       _compat.$argument: Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true
@@ -99,7 +99,7 @@ scriptings:
 - http_response:
     name: 🍿️ DualSubs.YouTube.Translate.TimedText.response
     match: ^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext\?(.*)subtype=Translate
-    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-translate.js?v=0b2288ef93b1
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-translate.js?v=50ba847b9445
     env:
       _compat.$argument: Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true
@@ -107,7 +107,7 @@ scriptings:
 - http_request:
     name: 🍿️ DualSubs.YouTubeMusic.Browse.request.json
     match: ^https?:\/\/music\.youtube\.com\/youtubei\/v1\/browse(\?.+)?$
-    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-request.js?v=95191481559c
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-request.js?v=fb71cb7965c2
     env:
       _compat.$argument: Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true
@@ -115,7 +115,7 @@ scriptings:
 - http_request:
     name: 🍿️ DualSubs.YouTube.Browse.request.proto
     match: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/browse(\?.+)?$
-    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-request.js?v=95191481559c
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-request.js?v=fb71cb7965c2
     env:
       _compat.$argument: Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true
@@ -124,7 +124,7 @@ scriptings:
 - http_response:
     name: 🍿️ DualSubs.YouTubeMusic.Translate.Lyrics.response.json
     match: ^https?:\/\/music\.youtube\.com\/youtubei\/v1\/browse\?(.*)subtype=Translate
-    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-translate.js?v=0b2288ef93b1
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-translate.js?v=50ba847b9445
     env:
       _compat.$argument: Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true
@@ -132,7 +132,7 @@ scriptings:
 - http_response:
     name: 🍿️ DualSubs.YouTubeMusic.Translate.Lyrics.response.proto
     match: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/browse\?(.*)subtype=Translate
-    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-translate.js?v=0b2288ef93b1
+    script_url: https://raw.githubusercontent.com/huangkouping/egern/main/youtube-subtitles-ui-translate.js?v=50ba847b9445
     env:
       _compat.$argument: Type="{{{Type}}}"&Types="{{{Types}}}"&AutoCC="{{{AutoCC}}}"&Position="{{{Position}}}"&Vendor="{{{Vendor}}}"&ShowOnly="{{{ShowOnly}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
     body_required: true
