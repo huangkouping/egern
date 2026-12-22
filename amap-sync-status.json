@@ -1,10 +1,10 @@
 {
-  "status": "failed",
-  "last_checked": "2026-12-22 22:37",
-  "last_success": "2026-12-22 08:59",
+  "status": "ok",
+  "last_checked": "2026-12-23 07:33",
+  "last_success": "2026-12-23 07:33",
   "last_updated": "2026-11-01 12:22",
   "upstream_repository": "ifflagged/Romeo",
-  "upstream_commit": "68b79f70a1f7bb71288179722fe9e6feccee802d",
+  "upstream_commit": "f9e127de587f52950df70d4221828ce9977fc640",
   "source_paths": {
     "updatable.jq": "Modules/JavaScript/Kelee/Amap_remove_ads/kelee_updatable.jq",
     "search_poi_detail.jq": "Modules/JavaScript/Kelee/Amap_remove_ads/kelee_search_poi_detail.jq"
@@ -14,6 +14,5 @@
     "search_poi_detail.jq": "7def102b752835f8cbe63167b75dbe19997cb532f7e35d8283de4eeb5f2d4eb6"
   },
   "base_sha256": "ae25f3c3b469c012c695de1be56d8f7a46d6da2f615f765eba842d2bdcd73db1",
-  "scope": "Only the two public JQ mirror dependencies; base rules are maintained locally.",
-  "error": "HTTPError: HTTP Error 403: rate limit exceeded"
+  "scope": "Only the two public JQ mirror dependencies; base rules are maintained locally."
 }
