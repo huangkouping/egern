@@ -1,9 +1,9 @@
 {
-  "last_checked": "2026-12-22T08:58:54+08:00",
-  "checked_upstream_commit": "a0f9ce41536a0f6ba062b8d05cbe26d763675fbf",
+  "last_checked": "2026-12-22T22:32:42+08:00",
+  "checked_upstream_commit": "c03fb2ec116848d5d927b1cda3102283d9833535",
   "last_updated": "2026-12-12 19:17",
   "status": "error",
   "upstream_commit": "90c210b862466a1cfdc64dd3a69a023111f05644",
   "script_sha256": "c1c3fd4b0ed4ffc14f964cb0fe64d679d52cb98ade648d5bdcde99302c2ac41e",
-  "error": "HTTP Error 403: rate limit exceeded"
+  "error": "Unexpected Loon sections"
 }
