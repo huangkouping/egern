@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # US 规则同步：AI + Google Voice
+import re
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -100,6 +101,10 @@ def is_direct_only_rule(line):
     host = parts[1].lower().rstrip(".")
     return host == "sentry.io" or host.endswith(".sentry.io")
 
+def rule_key(line):
+    """判重键：忽略逗号后空格与大小写，避免同一条规则被当成两条。"""
+    return re.sub(r"\s*,\s*", ",", line).strip().lower()
+
 def collect(raw, seen):
     rules = []
     for line in raw.splitlines():
@@ -110,8 +115,9 @@ def collect(raw, seen):
             line = line[2:].strip()
         if is_direct_only_rule(line):
             continue
-        if line not in seen:
-            seen.add(line)
+        key = rule_key(line)
+        if key not in seen:
+            seen.add(key)
             rules.append(line)
     return rules
 
@@ -134,13 +140,14 @@ for rule in paypal_source:
     key = rule.replace(" ", "").lower()
     if key not in existing_keys and not is_direct_only_rule(rule):
         existing_keys.add(key)
-        seen.add(rule)
+        seen.add(key)
         paypal_rules.append(rule)
 
 custom_rules = []
 for rule in EXTRA_AI_RULES + MUSE_RULES + RAKSMART_RULES + EBAY_RULES + REDPOCKET_RULES:
-    if not is_direct_only_rule(rule) and rule not in seen:
-        seen.add(rule)
+    key = rule_key(rule)
+    if not is_direct_only_rule(rule) and key not in seen:
+        seen.add(key)
         custom_rules.append(rule)
 
 now = datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y-%m-%d %H:%M:%S")
