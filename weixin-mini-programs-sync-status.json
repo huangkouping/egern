@@ -1,6 +1,6 @@
 {
-  "status": "ok",
-  "last_checked": "2026-12-25 14:57",
+  "status": "failed",
+  "last_checked": "2026-12-26 02:59",
   "last_success": "2026-12-25 14:57",
   "last_updated": "2026-11-29 04:34",
   "sources": {
@@ -58,5 +58,6 @@
     "sha256": "ec412d4bc351d026da47c269ce22bf68112c954e5dadef8cf49f7fb44d98a410"
   },
   "script_sha256": "244214757f09f04043b7b567da0177b33ca1b66847fd6836cc2167eeb318c220",
-  "scope": "Sync all 12 public scripts and image together; local module rules maintained separately."
+  "scope": "Sync all 12 public scripts and image together; local module rules maintained separately.",
+  "error": "HTTPError"
 }

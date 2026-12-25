@@ -1,11 +1,12 @@
 {
-  "status": "ok",
-  "last_checked": "2026-12-25 14:57",
+  "status": "failed",
+  "last_checked": "2026-12-26 02:59",
   "last_success": "2026-12-25 14:57",
   "last_updated": "2026-11-29 04:34",
   "source_url": "https://raw.githubusercontent.com/ifflagged/Romeo/main/Modules/JavaScript/Kelee/Umetrip_remove_ads/kelee_Umetrip_remove_ads.js",
   "source_version": "V1.0.1",
   "source_sha256": "c85b417e388f8fc8bbb0eb396db4869abe6a51e078a6148baa41bea379b5e2b5",
   "script_sha256": "495d9cc5d5c96934796bb3e195cf3c0d8ef6081f5ca3e745cb3d5064a965e419",
-  "scope": "Sync the public JavaScript mirror; local module rules are maintained separately."
+  "scope": "Sync the public JavaScript mirror; local module rules are maintained separately.",
+  "error": "HTTPError"
 }

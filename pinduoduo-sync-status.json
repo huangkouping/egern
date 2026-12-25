@@ -1,6 +1,6 @@
 {
-  "status": "ok",
-  "last_checked": "2026-12-25 14:57",
+  "status": "failed",
+  "last_checked": "2026-12-26 02:59",
   "last_success": "2026-12-25 14:57",
   "last_updated": "2026-11-29 04:34",
   "source_urls": [
@@ -15,5 +15,6 @@
     "63af2e44da24da11f5c1bc930aefdcef2ce16aa65293be3e80ba8520d46e9c58",
     "717a457110a7dde0d4a74d32114e97ecb7642eca133a9f3eb11e402fa936ef0f"
   ],
-  "scope": "Only pickup-page dependencies are synchronized; existing application rules are maintained locally."
+  "scope": "Only pickup-page dependencies are synchronized; existing application rules are maintained locally.",
+  "error": "HTTPError"
 }

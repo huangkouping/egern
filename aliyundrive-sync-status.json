@@ -1,11 +1,12 @@
 {
-  "status": "ok",
-  "last_checked": "2026-12-25 14:57",
+  "status": "failed",
+  "last_checked": "2026-12-26 02:59",
   "last_success": "2026-12-25 14:57",
   "last_updated": "2026-11-28 16:26",
   "source_url": "https://raw.githubusercontent.com/ifflagged/Romeo/main/Modules/JavaScript/Kelee/AliYunDrive_remove_ads/kelee_AliYunDrive_remove_ads.js",
   "source_version": "2024-07-15",
   "source_sha256": "4909ecde19541ad5e83be296e87eab83e62ede4e710fceee3d59dc4cf11f3e38",
   "script_sha256": "9c3cae5bacbf9ceb8c463325c7204d660cbf74c6420bd88ab6efe87975691ad8",
-  "scope": "Sync the public JavaScript mirror; local module rules are maintained separately."
+  "scope": "Sync the public JavaScript mirror; local module rules are maintained separately.",
+  "error": "HTTPError"
 }
