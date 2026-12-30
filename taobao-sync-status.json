@@ -4,7 +4,7 @@
     "plugin_url": "https://raw.githubusercontent.com/Moli-X/Tool/main/Loon/Plugin/Kelee/Taobao_remove_ads.plugin",
     "js_url": "https://raw.githubusercontent.com/Moli-X/Tool/main/Loon/Plugin/Kelee/Script/Taobao_remove_ads.js",
     "upstream_date": "2026-10-02 13:57:49",
-    "plugin_sha256": "2181cd96dbf5531f33f7c04b806fe914481c52f9ab4e557985b54bf550435cb6",
+    "plugin_sha256": "b716ca23281665be3911dd0e1ab8ccef7d9b13406d94fb8acbd67b3e4d35622a",
     "js_sha256": "3ccb2093683d84a0085a24506fb04d3ac87713e8e1bade764711816e8908d903"
   },
   "counts": {
@@ -14,6 +14,6 @@
     "grafted_images": 3,
     "scriptings": 2
   },
-  "synced_at": "2026-12-30 07:29:40 CST",
+  "synced_at": "2026-12-30 14:08:23 CST",
   "error": null
 }
